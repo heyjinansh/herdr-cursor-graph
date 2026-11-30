@@ -2,6 +2,10 @@
 
 A herdr plugin that draws every agent running in herdr as a graph, with the
 subagents each Cursor Agent CLI session spawned branching off to the right.
+Other herdr agents appear as cards too; subagent trees are Cursor-only.
+
+Requires herdr 0.9+, `python3` (3.9+, standard library only), and the Cursor
+Agent CLI with herdr's Cursor integration (`herdr integration install cursor`).
 
 - Root cards come from `herdr agent list`: working, needs you, ready for review, idle.
 - Subagent cards come from Cursor's transcripts in
@@ -13,8 +17,10 @@ subagents each Cursor Agent CLI session spawned branching off to the right.
 ## Install
 
 ```sh
-herdr plugin link /path/to/herdr-cursor-graph
+herdr plugin install heyJinansh/herdr-cursor-graph
 ```
+
+For local development, `herdr plugin link /path/to/herdr-cursor-graph` instead.
 
 Bind a key in `~/.config/herdr/config.toml`, then `herdr server reload-config`:
 
