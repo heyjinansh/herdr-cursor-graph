@@ -1,0 +1,18 @@
+id = "jinansh.cursor-graph"
+name = "Cursor Graph"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Live graph of Cursor Agent CLI sessions, their subagents, and what needs your attention"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "open"
+title = "Open Cursor agent graph"
+contexts = ["workspace"]
+command = ["sh", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jinansh.cursor-graph --entrypoint graph --focus"]
+
+[[panes]]
+id = "graph"
+title = "Cursor agent graph"
+placement = "overlay"
+command = ["/usr/bin/env", "python3", "cursor_graph.py"]
